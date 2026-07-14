@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林口晴空樹社區 清潔服務住戶問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1a5f7a;
+  --primary-light:#e8f4f8;
+  --accent:#57c5b6;
+  --accent-light:#edf9f8;
+  --warn:#e07b39;
+  --danger:#d94f4f;
+  --success:#3a9e6e;
+  --bg:#f0f4f7;
+  --card:#ffffff;
+  --text:#1e2d3a;
+  --text-sub:#5a6a76;
+  --text-muted:#8a9ba8;
+  --border:#dde5eb;
+  --radius:10px;
+  --shadow:0 1px 4px rgba(26,95,122,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+
+/* ── LAYOUT ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+.container{max-width:680px;margin:0 auto;padding:0 16px 80px}
+.admin-container{max-width:900px;margin:0 auto;padding:0 16px 80px}
+
+/* ── HEADER ── */
+.site-header{background:var(--primary);padding:16px;text-align:center;position:sticky;top:0;z-index:100}
+.site-header h1{color:#fff;font-size:16px;font-weight:500;letter-spacing:.02em}
+.site-header p{color:rgba(255,255,255,.7);font-size:12px;margin-top:2px}
+.admin-header{background:linear-gradient(135deg,#0f3d50,var(--primary));padding:20px 16px;margin-bottom:24px}
+.admin-header h1{color:#fff;font-size:20px;font-weight:700}
+.admin-header p{color:rgba(255,255,255,.7);font-size:13px;margin-top:4px}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:12px}
+.card-header{padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.card-header .icon{width:28px;height:28px;border-radius:6px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.card-header h2{font-size:14px;font-weight:500;color:var(--text)}
+.card-body{padding:14px 16px}
+
+/* ── INTRO ── */
+.intro{background:var(--primary);color:#fff;padding:20px 16px 16px;text-align:center;margin-bottom:0}
+.intro h1{font-size:18px;font-weight:700;margin-bottom:6px}
+.intro p{font-size:13px;opacity:.85;line-height:1.7}
+.intro-meta{display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.intro-meta span{font-size:11px;background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;opacity:.9}
+.unit-bar{background:var(--primary-light);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.unit-bar label{font-size:13px;color:var(--text-sub);font-weight:500}
+.unit-bar select,.unit-bar input{border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:13px;color:var(--text);background:#fff;font-family:inherit}
+.unit-bar input{width:70px}
+.unit-hint{font-size:11px;color:var(--text-muted);margin-left:auto}
+
+/* ── QUESTIONS ── */
+.q-wrap{margin-bottom:16px}
+.q-wrap:last-child{margin-bottom:0}
+.q-label{font-size:14px;color:var(--text);margin-bottom:8px;line-height:1.5}
+.q-label .num{font-weight:700;color:var(--primary);margin-right:4px}
+.q-label .req{color:var(--danger);margin-left:2px;font-size:13px}
+
+/* Stars */
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.star-btn{width:42px;height:42px;border-radius:8px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .15s;color:#ddd;flex-shrink:0}
+.star-btn.on{background:#fff9e6;border-color:#f5c518;color:#f5c518}
+.star-btn:hover{border-color:#f5c518;color:#f5c518}
+.star-label{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* Radio / Checkbox */
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.choice-btn{display:flex;align-items:center;gap:5px;padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-sub);background:#fff;transition:all .15s;user-select:none}
+.choice-btn:hover{border-color:var(--primary);color:var(--primary)}
+.choice-btn.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary);font-weight:500}
+.choice-btn input{display:none}
+
+/* Textarea */
+textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);background:#fff;resize:vertical;min-height:80px;font-family:inherit;transition:border .15s}
+textarea:focus{outline:none;border-color:var(--primary)}
+textarea::placeholder{color:var(--text-muted)}
+
+/* Error */
+.err{font-size:12px;color:var(--danger);margin-top:5px;display:none}
+.err.show{display:block}
+
+/* Progress bar */
+.progress-bar-wrap{background:rgba(255,255,255,.2);border-radius:4px;height:4px;margin-top:10px}
+.progress-bar-fill{background:#57c5b6;height:4px;border-radius:4px;transition:width .3s ease}
+.progress-text{font-size:11px;color:rgba(255,255,255,.8);margin-top:4px}
+
+/* Submit area */
+.submit-area{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:8px;box-shadow:0 -2px 8px rgba(0,0,0,.06);z-index:50}
+.btn-primary{flex:1;padding:12px;border-radius:var(--radius);border:none;background:var(--primary);color:#fff;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-primary:hover{background:#14506a}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{padding:12px 16px;border-radius:var(--radius);border:1.5px solid var(--border);background:#fff;color:var(--text-sub);font-size:14px;cursor:pointer;font-family:inherit}
+
+/* ── SUCCESS PAGE ── */
+.success-wrap{text-align:center;padding:60px 24px}
+.success-icon{width:80px;height:80px;background:var(--accent-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px}
+.success-wrap h2{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.success-wrap p{font-size:14px;color:var(--text-sub);line-height:1.7;margin-bottom:24px}
+.btn-again{display:inline-block;padding:10px 24px;border-radius:var(--radius);border:1.5px solid var(--primary);color:var(--primary);font-size:14px;cursor:pointer;font-family:inherit;background:#fff}
+
+/* ── LOGIN ── */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.login-box{background:var(--card);border-radius:16px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 4px 20px rgba(26,95,122,.12);border:1px solid var(--border)}
+.login-logo{text-align:center;margin-bottom:24px}
+.login-logo .logo-icon{width:56px;height:56px;background:var(--primary);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px}
+.login-logo h2{font-size:18px;font-weight:700;color:var(--primary)}
+.login-logo p{font-size:13px;color:var(--text-muted);margin-top:4px}
+.form-field{margin-bottom:14px}
+.form-field label{display:block;font-size:13px;color:var(--text-sub);margin-bottom:5px;font-weight:500}
+.form-field input{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--text);font-family:inherit;transition:border .15s}
+.form-field input:focus{outline:none;border-color:var(--primary)}
+.login-btn{width:100%;padding:12px;border-radius:var(--radius);border:none;background:var(--primary);color:#fff;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:6px}
+.login-err{font-size:13px;color:var(--danger);text-align:center;margin-top:8px;display:none}
+
+/* ── ADMIN LAYOUT ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--primary)}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:2px}
+.stat-sub{font-size:11px;margin-top:4px}
+
+.admin-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:18px;margin-bottom:16px}
+.admin-card h3{font-size:15px;font-weight:500;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+
+/* Bar chart */
+.bar-row{margin-bottom:10px}
+.bar-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub);margin-bottom:3px}
+.bar-track{height:10px;background:#eef2f5;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width .5s ease}
+.bar-primary{background:linear-gradient(90deg,var(--accent),var(--primary))}
+.bar-warn{background:var(--warn)}
+.bar-danger{background:var(--danger)}
+.bar-success{background:var(--success)}
+
+/* Pie (CSS conic) */
+.pie-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pie{width:120px;height:120px;border-radius:50%;flex-shrink:0}
+.legend{font-size:13px}
+.legend-item{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Comments */
+.comment-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.6}
+.comment-item:last-child{border:none}
+.comment-meta{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.tag-loc{background:var(--primary-light);color:var(--primary)}
+.tag-time{background:#f0f4f7;color:var(--text-muted)}
+.search-input{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-family:inherit;margin-bottom:12px;color:var(--text)}
+.search-input:focus{outline:none;border-color:var(--primary)}
+
+/* Table */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
+th{background:var(--bg);padding:8px 10px;text-align:left;font-weight:500;color:var(--text-sub);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+tr:last-child td{border:none}
+.score-cell{font-weight:500}
+.score-5{color:#27ae60}.score-4{color:#2ecc71}.score-3{color:#f39c12}.score-2{color:#e67e22}.score-1{color:var(--danger)}
+
+/* Admin actions */
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.action-btn{padding:9px 16px;border-radius:var(--radius);border:1.5px solid var(--border);background:#fff;color:var(--text-sub);font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;transition:all .15s}
+.action-btn:hover{border-color:var(--primary);color:var(--primary)}
+.action-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+.action-btn.logout{margin-left:auto}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.tab{padding:10px 16px;font-size:13px;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:500}
+
+/* Responsive */
+@media(max-width:480px){
+  .star-btn{width:38px;height:38px;font-size:18px}
+  .intro h1{font-size:16px}
+  .stat-num{font-size:22px}
+}
+
+/* No data */
+.no-data{text-align:center;padding:32px;color:var(--text-muted);font-size:14px}
+.no-data .icon{font-size:32px;margin-bottom:8px}
+
+/* Score color helper */
+.s-good{color:var(--success)}.s-ok{color:var(--warn)}.s-bad{color:var(--danger)}
+
+/* Rating display inline */
+.rating-badge{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:500;padding:2px 8px;border-radius:4px}
+.rb-good{background:#eaf7f0;color:var(--success)}
+.rb-ok{background:#fef5ec;color:var(--warn)}
+.rb-bad{background:#fdeaea;color:var(--danger)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ 問卷頁 ═══════════════ -->
+<div id="surveyPage" class="page active">
+  <div class="intro">
+    <h1>🏢 清潔服務住戶滿意度問卷</h1>
+    <p>林口晴空樹社區管理委員會（環保委員）<br>本問卷結果將作為管委會對清潔公司（永續環境事業）續約評估之參考</p>
+    <div class="intro-meta">
+      <span>📋 共16題</span>
+      <span>⏱ 約3分鐘</span>
+      <span>🔒 匿名填寫</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">已完成 0 / 9 必填題</div>
+  </div>
+
+  <div class="unit-bar">
+    <label>棟別：</label>
+    <select id="building">
+      <option value="">請選擇</option>
+      <option>A棟</option><option>B棟</option><option>C棟</option>
+    </select>
+    <label>樓層：</label>
+    <input type="number" id="floor" placeholder="例：12" min="1" max="50">
+    <span class="unit-hint">（匿名統計，不記錄個人）</span>
+  </div>
+
+  <div class="container" style="margin-top:12px">
+
+    <!-- 一 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">🧹</div><h2>一、公共區域整潔</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q1</span>B3 資源回收室與垃圾室整潔狀況（垃圾打包、廚餘清理、異味清除）<span class="req">*</span></div>
+          <div class="stars" data-q="q1" id="stars-q1"></div>
+          <div class="err" id="err-q1">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q2</span>社區外圍（人行道、車道、空橋）日常清掃狀況<span class="req">*</span></div>
+          <div class="stars" data-q="q2" id="stars-q2"></div>
+          <div class="err" id="err-q2">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q3</span>2F 大廳、廁所的清潔與整理狀況<span class="req">*</span></div>
+          <div class="stars" data-q="q3" id="stars-q3"></div>
+          <div class="err" id="err-q3">請選擇評分後繼續</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">🛗</div><h2>二、電梯與住戶梯廳</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q4</span>您所在棟別的住戶梯廳（地板、門把、牆面）清潔狀況<span class="req">*</span></div>
+          <div class="stars" data-q="q4" id="stars-q4"></div>
+          <div class="err" id="err-q4">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q5</span>電梯內部（地板、按鍵面板、不鏽鋼門框、信箱區）清潔狀況<span class="req">*</span></div>
+          <div class="stars" data-q="q5" id="stars-q5"></div>
+          <div class="err" id="err-q5">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q6</span>梯廳高空蜘蛛網、消防器材是否定期清除維持整潔<span class="req">*</span></div>
+          <div class="stars" data-q="q6" id="stars-q6"></div>
+          <div class="err" id="err-q6">請選擇評分後繼續</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">🚗</div><h2>三、地下停車場</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q7</span>地下停車場（B1-B4）整潔狀況（地板、菸蒂、檳榔渣、反光鏡除塵）<span class="req">*</span></div>
+          <div class="stars" data-q="q7" id="stars-q7"></div>
+          <div class="err" id="err-q7">請選擇評分後繼續</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 四 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">👥</div><h2>四、清潔人員服務</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q8</span>清潔人員的服務態度與應對是否有禮貌<span class="req">*</span></div>
+          <div class="stars" data-q="q8" id="stars-q8"></div>
+          <div class="err" id="err-q8">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q9</span>每日工作時段（08:00-17:00）清潔人員是否可見、人力是否充足<span class="req">*</span></div>
+          <div class="stars" data-q="q9" id="stars-q9"></div>
+          <div class="err" id="err-q9">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q10</span>清潔作業是否曾造成住戶通行不便或安全疑慮（例：濕滑地板無警示）</div>
+          <div class="choices" data-q="q10" data-type="radio">
+            <label class="choice-btn"><input type="radio" name="q10" value="從未發生">從未發生</label>
+            <label class="choice-btn"><input type="radio" name="q10" value="偶爾發生">偶爾發生</label>
+            <label class="choice-btn"><input type="radio" name="q10" value="經常發生">經常發生</label>
+            <label class="choice-btn"><input type="radio" name="q10" value="未特別注意">未特別注意</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 五 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">📅</div><h2>五、年度特殊清潔項目</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q11</span>您是否注意到今年曾執行以下哪些年度清潔項目？（可複選）</div>
+          <div class="choices" data-q="q11" data-type="checkbox">
+            <label class="choice-btn"><input type="checkbox" name="q11" value="環境消毒">環境消毒</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="水塔清洗">水塔清洗</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="泳池高壓清洗">泳池清洗</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="地板晶化">地板晶化</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="外牆高壓清洗">外牆清洗</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="停車場除塵">停車場除塵</label>
+            <label class="choice-btn"><input type="checkbox" name="q11" value="均未注意">均未注意到</label>
+          </div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q12</span>執行上述特殊清潔後，您認為社區環境是否有明顯改善？</div>
+          <div class="choices" data-q="q12" data-type="radio">
+            <label class="choice-btn"><input type="radio" name="q12" value="明顯改善">明顯改善</label>
+            <label class="choice-btn"><input type="radio" name="q12" value="略有改善">略有改善</label>
+            <label class="choice-btn"><input type="radio" name="q12" value="無感">無明顯感受</label>
+            <label class="choice-btn"><input type="radio" name="q12" value="未留意">未特別留意</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 六 -->
+    <div class="card">
+      <div class="card-header"><div class="icon">⭐</div><h2>六、整體評估</h2></div>
+      <div class="card-body">
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q13</span>整體而言，您對本社區清潔維護服務的滿意程度<span class="req">*</span></div>
+          <div class="stars" data-q="q13" id="stars-q13"></div>
+          <div class="err" id="err-q13">請選擇評分後繼續</div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q14</span>您認為管委會是否應與現任清潔公司（永續環境事業）續約？</div>
+          <div class="choices" data-q="q14" data-type="radio">
+            <label class="choice-btn"><input type="radio" name="q14" value="建議續約">建議續約</label>
+            <label class="choice-btn"><input type="radio" name="q14" value="有條件續約">有條件續約（需改善）</label>
+            <label class="choice-btn"><input type="radio" name="q14" value="建議更換廠商">建議更換廠商</label>
+            <label class="choice-btn"><input type="radio" name="q14" value="無意見">無意見</label>
+          </div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q15</span>您認為最需要改善的項目為何？（可複選）</div>
+          <div class="choices" data-q="q15" data-type="checkbox">
+            <label class="choice-btn"><input type="checkbox" name="q15" value="垃圾室異味">垃圾室異味</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="梯廳清潔頻率">梯廳清潔頻率</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="停車場整潔">停車場整潔</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="電梯清潔">電梯清潔</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="人員服務態度">人員服務態度</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="人力不足">人力不足</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="假日服務品質">假日服務品質</label>
+            <label class="choice-btn"><input type="checkbox" name="q15" value="無須改善">無須改善</label>
+          </div>
+        </div>
+        <div class="q-wrap">
+          <div class="q-label"><span class="num">Q16</span>其他具體建議或問題描述（選填）</div>
+          <textarea id="q16" placeholder="請描述具體問題，例如：哪個區域、時間點、發生什麼情況……管委會將認真參考您的意見。"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <div class="submit-area">
+    <button class="btn-secondary" onclick="resetForm()">重填</button>
+    <button class="btn-primary" onclick="submitSurvey()">送出問卷 →</button>
+  </div>
+</div><!-- /surveyPage -->
+
+
+<!-- ═══════════════ 成功頁 ═══════════════ -->
+<div id="successPage" class="page">
+  <div class="container">
+    <div class="success-wrap">
+      <div class="success-icon">✅</div>
+      <h2>感謝您的填答！</h2>
+      <p>您的意見已記錄完成。<br>管委會（環保委員）將彙整所有住戶的回饋，<br>作為對清潔公司續約評估之重要參考。</p>
+      <button class="btn-again" onclick="fillAgain()">再填一份</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ 後台登入頁 ═══════════════ -->
+<div id="loginPage" class="page">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="logo-icon">🏠</div>
+        <h2>管委會後台</h2>
+        <p>林口晴空樹社區清潔問卷統計系統</p>
+      </div>
+      <div class="form-field">
+        <label>帳號</label>
+        <input type="text" id="loginUser" placeholder="請輸入帳號" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>密碼</label>
+        <input type="password" id="loginPass" placeholder="請輸入密碼" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="login-btn" onclick="doLogin()">登入後台</button>
+      <div class="login-err" id="loginErr">帳號或密碼錯誤，請重試</div>
+      <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:16px">預設帳號：admin　密碼：1234<br>（可在原始碼中修改）</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ 後台主頁 ═══════════════ -->
+<div id="adminPage" class="page">
+  <div class="admin-header admin-container">
+    <h1>📊 問卷統計後台</h1>
+    <p id="adminSubtitle">林口晴空樹社區 清潔服務住戶滿意度分析</p>
+  </div>
+
+  <div class="admin-container">
+    <div class="admin-actions">
+      <button class="action-btn" onclick="exportCSV()">📥 匯出 CSV</button>
+      <button class="action-btn" onclick="printReport()">🖨 列印報表</button>
+      <button class="action-btn danger" onclick="clearData()">🗑 清除所有資料</button>
+      <button class="action-btn logout" onclick="logout()">← 登出</button>
+    </div>
+
+    <!-- 摘要數字 -->
+    <div class="stat-grid" id="statGrid"></div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('overview',this)">📈 總覽</div>
+      <div class="tab" onclick="switchTab('items',this)">📋 各項目</div>
+      <div class="tab" onclick="switchTab('renewal',this)">🔄 續約意向</div>
+      <div class="tab" onclick="switchTab('comments',this)">💬 住戶留言</div>
+      <div class="tab" onclick="switchTab('raw',this)">📄 原始資料</div>
+    </div>
+
+    <div id="tab-overview" class="tab-content">
+      <div class="admin-card">
+        <h3>⭐ 各項目平均評分（滿分5分）</h3>
+        <div id="scoreChart"></div>
+      </div>
+      <div class="admin-card">
+        <h3>🔧 最需改善項目排行</h3>
+        <div id="improveChart"></div>
+      </div>
+    </div>
+
+    <div id="tab-items" class="tab-content" style="display:none">
+      <div class="admin-card">
+        <h3>📊 各項目詳細評分分布</h3>
+        <div id="detailChart"></div>
+      </div>
+    </div>
+
+    <div id="tab-renewal" class="tab-content" style="display:none">
+      <div class="admin-card">
+        <h3>🔄 續約意向</h3>
+        <div class="pie-wrap" id="renewalChart"></div>
+      </div>
+      <div class="admin-card">
+        <h3>👁 年度特殊項目能見度</h3>
+        <div id="visibilityChart"></div>
+      </div>
+      <div class="admin-card">
+        <h3>📝 特殊項目改善感受</h3>
+        <div id="improveFeelChart"></div>
+      </div>
+    </div>
+
+    <div id="tab-comments" class="tab-content" style="display:none">
+      <div class="admin-card">
+        <h3>💬 住戶意見留言</h3>
+        <input type="text" class="search-input" id="commentSearch" placeholder="搜尋留言關鍵字…" oninput="renderComments()">
+        <div id="commentList"></div>
+      </div>
+    </div>
+
+    <div id="tab-raw" class="tab-content" style="display:none">
+      <div class="admin-card">
+        <h3>📄 原始回覆資料</h3>
+        <div class="table-wrap"><table id="rawTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+  </div><!-- /admin-container -->
+</div><!-- /adminPage -->
+
+
+<script>
+// ══════════════════════════════════
+// CONFIG
+// ══════════════════════════════════
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = '1234';
+const STORAGE_KEY = 'lkst_survey_v1';
+
+const STAR_QS = [
+  {id:'q1',label:'B3垃圾室整潔'},
+  {id:'q2',label:'外圍環境清掃'},
+  {id:'q3',label:'2F大廳廁所'},
+  {id:'q4',label:'住戶梯廳'},
+  {id:'q5',label:'電梯內部'},
+  {id:'q6',label:'梯廳高空清潔'},
+  {id:'q7',label:'地下停車場'},
+  {id:'q8',label:'清潔人員態度'},
+  {id:'q9',label:'人力充足度'},
+  {id:'q13',label:'整體滿意度'},
+];
+const REQUIRED_STARS = STAR_QS.map(q=>q.id);
+
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+let ratings = {};
+let responses = [];
+
+function loadData(){
+  try{ responses = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }
+  catch(e){ responses=[]; }
+}
+function saveData(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+}
+
+// ══════════════════════════════════
+// PAGE ROUTING
+// ══════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function checkRoute(){
+  const h = location.hash;
+  if(h==='#admin'){
+    const ok = sessionStorage.getItem('admin_ok');
+    if(ok==='1'){ loadData(); showPage('adminPage'); renderAdmin(); }
+    else showPage('loginPage');
+  } else {
+    showPage('surveyPage');
+  }
+}
+window.addEventListener('hashchange', checkRoute);
+
+// ══════════════════════════════════
+// STARS INIT
+// ══════════════════════════════════
+const STAR_TIPS = ['非常差','差','普通','好','非常好'];
+function initStars(){
+  document.querySelectorAll('.stars').forEach(container=>{
+    const q = container.dataset.q;
+    ratings[q] = 0;
+    for(let i=1;i<=5;i++){
+      const btn = document.createElement('button');
+      btn.type='button';
+      btn.className='star-btn';
+      btn.setAttribute('aria-label', STAR_TIPS[i-1]);
+      btn.innerHTML='★';
+      btn.dataset.val=i;
+      btn.onclick=()=>{
+        ratings[q]=i;
+        container.querySelectorAll('.star-btn').forEach((s,idx)=>{
+          s.classList.toggle('on', idx<i);
+        });
+        document.getElementById('err-'+q).classList.remove('show');
+        updateProgress();
+      };
+      container.appendChild(btn);
+    }
+    const tip = document.createElement('div');
+    tip.className='star-label';
+    tip.id='starlabel-'+q;
+    container.after(tip);
+    container.addEventListener('mouseover',e=>{
+      if(e.target.classList.contains('star-btn')){
+        tip.textContent = STAR_TIPS[+e.target.dataset.val-1];
+      }
+    });
+    container.addEventListener('mouseleave',()=>{ tip.textContent=''; });
+  });
+}
+
+// ══════════════════════════════════
+// CHOICE BUTTONS
+// ══════════════════════════════════
+function initChoices(){
+  document.querySelectorAll('.choices').forEach(group=>{
+    const type = group.dataset.type;
+    group.querySelectorAll('.choice-btn').forEach(label=>{
+      label.addEventListener('click',()=>{
+        const inp = label.querySelector('input');
+        if(type==='radio'){
+          group.querySelectorAll('.choice-btn').forEach(l=>{
+            l.classList.remove('on');
+            l.querySelector('input').checked=false;
+          });
+          inp.checked=true;
+          label.classList.add('on');
+        } else {
+          label.classList.toggle('on', inp.checked);
+        }
+        updateProgress();
+      });
+    });
+  });
+}
+
+// ══════════════════════════════════
+// PROGRESS
+// ══════════════════════════════════
+function updateProgress(){
+  let filled = REQUIRED_STARS.filter(q=>ratings[q]>0).length;
+  const pct = Math.round(filled/REQUIRED_STARS.length*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `已完成 ${filled} / ${REQUIRED_STARS.length} 必填題`;
+}
+
+// ══════════════════════════════════
+// VALIDATE & SUBMIT
+// ══════════════════════════════════
+function validate(){
+  let ok=true;
+  REQUIRED_STARS.forEach(q=>{
+    const err=document.getElementById('err-'+q);
+    if(ratings[q]===0){ err.classList.add('show'); ok=false; }
+    else err.classList.remove('show');
+  });
+  return ok;
+}
+function getRadio(name){
+  const el=document.querySelector(`input[name="${name}"]:checked`);
+  return el?el.value:'';
+}
+function getCheckboxes(name){
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e=>e.value);
+}
+function submitSurvey(){
+  if(!validate()){
+    const first = document.querySelector('.err.show');
+    if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  loadData();
+  const resp = {
+    id: Date.now(),
+    time: new Date().toLocaleString('zh-TW'),
+    building: document.getElementById('building').value||'未填',
+    floor: document.getElementById('floor').value||'未填',
+    q10: getRadio('q10'),
+    q11: getCheckboxes('q11'),
+    q12: getRadio('q12'),
+    q14: getRadio('q14'),
+    q15: getCheckboxes('q15'),
+    q16: document.getElementById('q16').value.trim(),
+  };
+  REQUIRED_STARS.forEach(q=>{ resp[q]=ratings[q]; });
+  responses.push(resp);
+  saveData();
+  showPage('successPage');
+}
+function resetForm(){
+  ratings={};
+  REQUIRED_STARS.forEach(q=>ratings[q]=0);
+  document.querySelectorAll('.star-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.choice-btn').forEach(l=>{
+    l.classList.remove('on');
+    l.querySelector('input').checked=false;
+  });
+  document.getElementById('q16').value='';
+  document.getElementById('building').value='';
+  document.getElementById('floor').value='';
+  document.querySelectorAll('.err').forEach(e=>e.classList.remove('show'));
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function fillAgain(){
+  resetForm();
+  showPage('surveyPage');
+  window.scrollTo({top:0});
+}
+
+// ══════════════════════════════════
+// ADMIN AUTH
+// ══════════════════════════════════
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    sessionStorage.setItem('admin_ok','1');
+    document.getElementById('loginErr').style.display='none';
+    loadData(); showPage('adminPage'); renderAdmin();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+  }
+}
+function logout(){
+  sessionStorage.removeItem('admin_ok');
+  location.hash='';
+  showPage('surveyPage');
+}
+
+// ══════════════════════════════════
+// TAB SWITCH
+// ══════════════════════════════════
+function switchTab(name, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c=>c.style.display='none');
+  document.getElementById('tab-'+name).style.display='block';
+  if(name==='comments') renderComments();
+  if(name==='raw') renderRawTable();
+}
+
+// ══════════════════════════════════
+// ADMIN RENDER
+// ══════════════════════════════════
+function avg(arr, q){
+  const vals = arr.map(r=>r[q]).filter(v=>v>0);
+  if(!vals.length) return 0;
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function colorForScore(s){
+  if(s>=4.5) return '#27ae60';
+  if(s>=4.0) return '#3a9e6e';
+  if(s>=3.5) return '#f39c12';
+  if(s>=3.0) return '#e67e22';
+  return '#d94f4f';
+}
+function barColor(s){ return colorForScore(s); }
+
+function renderAdmin(){
+  const n = responses.length;
+  document.getElementById('adminSubtitle').textContent =
+    `林口晴空樹社區 | 共 ${n} 份回覆 | 最後更新：${n?responses[responses.length-1].time:'—'}`;
+
+  // ── 摘要卡片
+  const overallAvg = n ? avg(responses,'q13').toFixed(1) : '—';
+  const renewYes = responses.filter(r=>r.q14==='建議續約').length;
+  const renewCond = responses.filter(r=>r.q14==='有條件續約').length;
+  const renewNo = responses.filter(r=>r.q14==='建議更換廠商').length;
+  const satisfiedPct = n ? Math.round(responses.filter(r=>r.q13>=4).length/n*100) : 0;
+
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-num" style="color:${colorForScore(+overallAvg)}">${overallAvg}</div><div class="stat-label">整體滿意均分</div><div class="stat-sub" style="color:var(--text-muted)">滿分5分</div></div>
+    <div class="stat-card"><div class="stat-num">${n}</div><div class="stat-label">總回覆份數</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#27ae60">${satisfiedPct}%</div><div class="stat-label">滿意度 ≥4星</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:${renewNo>renewYes?'#d94f4f':'#27ae60'}">${renewYes}/<span style="font-size:18px">${n}</span></div><div class="stat-label">建議續約票數</div></div>
+  `;
+
+  // ── 評分橫條
+  let scoreHtml = '';
+  STAR_QS.forEach(({id,label})=>{
+    const a = avg(responses, id);
+    const pct = n ? Math.round(a/5*100) : 0;
+    const c = barColor(a);
+    scoreHtml += `
+      <div class="bar-row">
+        <div class="bar-meta"><span>${label}</span><span style="font-weight:500;color:${c}">${a.toFixed(1)} ★</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c}"></div></div>
+      </div>`;
+  });
+  document.getElementById('scoreChart').innerHTML = n ? scoreHtml : '<div class="no-data"><div class="icon">📭</div>尚無問卷資料</div>';
+
+  // ── 改善項目
+  const improveItems=['垃圾室異味','梯廳清潔頻率','停車場整潔','電梯清潔','人員服務態度','人力不足','假日服務品質'];
+  const improveCounts = improveItems.map(item=>({
+    item, count: responses.filter(r=>r.q15&&r.q15.includes(item)).length
+  })).sort((a,b)=>b.count-a.count);
+  let impHtml='';
+  improveCounts.forEach(({item,count})=>{
+    if(!count) return;
+    const pct = n ? Math.round(count/n*100) : 0;
+    impHtml+=`<div class="bar-row">
+      <div class="bar-meta"><span>${item}</span><span>${count}人（${pct}%）</span></div>
+      <div class="bar-track"><div class="bar-fill bar-danger" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('improveChart').innerHTML = impHtml||'<div class="no-data"><div class="icon">🎉</div>無改善意見</div>';
+
+  // ── 詳細分布（各分數1-5人數）
+  let detailHtml='';
+  STAR_QS.forEach(({id,label})=>{
+    detailHtml+=`<div style="margin-bottom:18px"><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px">${label}</div>`;
+    for(let s=5;s>=1;s--){
+      const cnt=responses.filter(r=>r[id]===s).length;
+      const pct=n?Math.round(cnt/n*100):0;
+      const colors=['','#d94f4f','#e07b39','#f39c12','#3a9e6e','#27ae60'];
+      detailHtml+=`<div class="bar-row" style="margin-bottom:5px">
+        <div class="bar-meta" style="font-size:11px"><span>${'★'.repeat(s)}</span><span>${cnt}人 ${pct}%</span></div>
+        <div class="bar-track" style="height:8px"><div class="bar-fill" style="width:${pct}%;background:${colors[s]}"></div></div>
+      </div>`;
+    }
+    detailHtml+='</div>';
+  });
+  document.getElementById('detailChart').innerHTML = n ? detailHtml : '<div class="no-data"><div class="icon">📭</div>尚無問卷資料</div>';
+
+  // ── 續約意向
+  const renewOpts=[
+    {label:'建議續約',color:'#27ae60'},
+    {label:'有條件續約',color:'#f39c12'},
+    {label:'建議更換廠商',color:'#d94f4f'},
+    {label:'無意見',color:'#8a9ba8'},
+  ];
+  const renewCounts=renewOpts.map(o=>({...o,count:responses.filter(r=>r.q14===o.label).length}));
+  const total=renewCounts.reduce((a,b)=>a+b.count,0)||1;
+  let deg=0;
+  let gradStops=renewCounts.map(o=>{
+    const pct=o.count/total*100;
+    const s=deg, e=deg+pct;
+    deg=e;
+    return `${o.color} ${s.toFixed(1)}% ${e.toFixed(1)}%`;
+  }).join(',');
+  let legendHtml=renewCounts.map(o=>`
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${o.color}"></div>
+      <span>${o.label}：<strong>${o.count}</strong>票 (${n?Math.round(o.count/n*100):0}%)</span>
+    </div>`).join('');
+  document.getElementById('renewalChart').innerHTML = n ? `
+    <div class="pie" style="background:conic-gradient(${gradStops})"></div>
+    <div class="legend">${legendHtml}</div>
+  ` : '<div class="no-data"><div class="icon">📭</div>尚無資料</div>';
+
+  // ── 特殊項目能見度
+  const visItems=['環境消毒','水塔清洗','泳池高壓清洗','地板晶化','外牆高壓清洗','停車場除塵'];
+  let visHtml='';
+  visItems.forEach(item=>{
+    const cnt=responses.filter(r=>r.q11&&r.q11.includes(item)).length;
+    const pct=n?Math.round(cnt/n*100):0;
+    visHtml+=`<div class="bar-row">
+      <div class="bar-meta"><span>${item}</span><span>${cnt}人注意到（${pct}%）</span></div>
+      <div class="bar-track"><div class="bar-fill bar-primary" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('visibilityChart').innerHTML = n ? visHtml : '<div class="no-data"><div class="icon">📭</div>尚無資料</div>';
+
+  // ── 改善感受
+  const feelOpts=['明顯改善','略有改善','無明顯感受','未特別留意'];
+  const feelColors=['#27ae60','#3a9e6e','#e07b39','#8a9ba8'];
+  let feelHtml='';
+  feelOpts.forEach((opt,i)=>{
+    const cnt=responses.filter(r=>r.q12===opt).length;
+    const pct=n?Math.round(cnt/n*100):0;
+    feelHtml+=`<div class="bar-row">
+      <div class="bar-meta"><span>${opt}</span><span>${cnt}人（${pct}%）</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${feelColors[i]}"></div></div>
+    </div>`;
+  });
+  document.getElementById('improveFeelChart').innerHTML = n ? feelHtml : '<div class="no-data"><div class="icon">📭</div>尚無資料</div>';
+}
+
+// ── Comments
+function renderComments(){
+  const keyword = (document.getElementById('commentSearch')||{}).value||'';
+  const list = responses.filter(r=>r.q16 && r.q16.includes(keyword));
+  if(!list.length){
+    document.getElementById('commentList').innerHTML='<div class="no-data"><div class="icon">💬</div>尚無符合的留言</div>';
+    return;
+  }
+  document.getElementById('commentList').innerHTML = list.map(r=>{
+    const overallScore = r.q13||0;
+    const badgeClass = overallScore>=4?'rb-good':overallScore>=3?'rb-ok':'rb-bad';
+    return `<div class="comment-item">
+      <div class="comment-meta">
+        <span class="tag tag-loc">${r.building} ${r.floor}樓</span>
+        <span class="tag tag-time">${r.time}</span>
+        <span class="rating-badge ${badgeClass}">整體 ${overallScore}★</span>
+      </div>
+      <div>${r.q16}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Raw table
+function renderRawTable(){
+  if(!responses.length){
+    document.getElementById('rawTable').innerHTML='<tr><td class="no-data">尚無資料</td></tr>';
+    return;
+  }
+  const headers=['#','時間','棟別','樓層',...STAR_QS.map(q=>q.label),'工具干擾','注意項目','改善感受','續約意向','需改善項','留言'];
+  const thead=document.querySelector('#rawTable thead');
+  const tbody=document.querySelector('#rawTable tbody');
+  thead.innerHTML='<tr>'+headers.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  tbody.innerHTML=responses.map((r,i)=>{
+    const scores=STAR_QS.map(({id})=>{
+      const s=r[id]||0;
+      return `<td class="score-cell score-${s}">${s?s+'★':'—'}</td>`;
+    }).join('');
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${r.time}</td>
+      <td>${r.building}</td>
+      <td>${r.floor}</td>
+      ${scores}
+      <td>${r.q10||'—'}</td>
+      <td>${(r.q11||[]).join('、')||'—'}</td>
+      <td>${r.q12||'—'}</td>
+      <td>${r.q14||'—'}</td>
+      <td>${(r.q15||[]).join('、')||'—'}</td>
+      <td>${r.q16||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Export CSV
+function exportCSV(){
+  if(!responses.length){ alert('目前尚無問卷資料可匯出'); return; }
+  const headers=['編號','填寫時間','棟別','樓層',...STAR_QS.map(q=>q.label),'工具干擾','年度項目能見度','特殊清潔改善感受','續約意向','最需改善項目','住戶建議'];
+  const rows=responses.map((r,i)=>[
+    i+1, r.time, r.building, r.floor,
+    ...STAR_QS.map(({id})=>r[id]||0),
+    r.q10||'', (r.q11||[]).join('|'), r.q12||'', r.q14||'',
+    (r.q15||[]).join('|'),
+    '"'+(r.q16||'').replace(/"/g,'""')+'"'
+  ]);
+  const csv='\uFEFF'+[headers,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='清潔服務問卷_'+new Date().toLocaleDateString('zh-TW').replace(/\//g,'')+'.csv';
+  a.click();
+}
+
+function printReport(){
+  window.print();
+}
+
+function clearData(){
+  if(confirm('確定要清除所有問卷資料嗎？此動作無法復原！')){
+    localStorage.removeItem(STORAGE_KEY);
+    responses=[];
+    renderAdmin();
+    alert('資料已清除完成');
+  }
+}
+
+// ══════════════════════════════════
+// INIT
+// ══════════════════════════════════
+initStars();
+initChoices();
+updateProgress();
+checkRoute();
+</script>
+
+<!-- Print styles -->
+<style media="print">
+.submit-area,.admin-actions,.tabs,.search-input,.action-btn{display:none!important}
+.tab-content{display:block!important}
+body{background:#fff}
+</style>
+</body>
+</html>
